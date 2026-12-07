@@ -1,0 +1,33 @@
+/* ไฟล์ต้นฉบับของ CSS: แก้ที่นี่ แล้วรัน npm run build:css เพื่อสร้าง app.css */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html, body { width: 100%; margin: 0; padding: 0; background-color: #f7faf7; color: #181c1b; }
+  body { font-family: 'Plus Jakarta Sans', 'Prompt', sans-serif; min-height: 100dvh; }
+  input[type="number"]::-webkit-inner-spin-button,
+  input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+  input[type="number"] { -moz-appearance: textfield; }
+}
+
+@layer utilities {
+  .pb-safe { padding-bottom: env(safe-area-inset-bottom, 0px); }
+  .pt-safe { padding-top: env(safe-area-inset-top, 0px); }
+  .icon-fill { font-variation-settings: 'FILL' 1; }
+}
+
+::-webkit-scrollbar { display: none; }
+
+/* กรอบวิดีโอของตัวสแกนบาร์โค้ด */
+#reader video { width: 100% !important; height: 100% !important; object-fit: cover !important; border-radius: 0.75rem; }
+
+/* ข้อความแจ้งเตือนลอย (toast) */
+.bd-toast {
+  position: fixed; left: 50%; bottom: calc(88px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%);
+  z-index: 200; max-width: min(92vw, 400px); padding: 10px 16px; border-radius: 14px;
+  font-size: 13px; line-height: 18px; font-weight: 600; color: #fff; background: #1e5638;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18); transition: opacity .25s ease;
+}
+.bd-toast[data-kind="error"] { background: #ba1a1a; }
+.bd-toast[data-kind="warn"] { background: #8a5a00; }

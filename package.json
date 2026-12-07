@@ -1,0 +1,23 @@
+{
+  "name": "baandee-web",
+  "version": "2.0.0",
+  "description": "Baan Dee Home Care — PWA จัดการบ้านและจดมิเตอร์ค่าไฟ",
+  "scripts": {
+    "build:css": "tailwindcss -c tailwind.config.js -i assets/css/input.css -o assets/css/app.css --minify",
+    "watch:css": "tailwindcss -c tailwind.config.js -i assets/css/input.css -o assets/css/app.css --watch",
+    "vendor": "node -e \"require('fs').copyFileSync('node_modules/html5-qrcode/html5-qrcode.min.js','assets/vendor/html5-qrcode.min.js')\""
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sirabop/baandee-web.git"
+  },
+  "bugs": {
+    "url": "https://github.com/sirabop/baandee-web/issues"
+  },
+  "homepage": "https://github.com/sirabop/baandee-web#readme",
+  "devDependencies": {
+    "html5-qrcode": "^2.3.8",
+    "tailwindcss": "^3.4.17"
+  },
+  "private": true
+}
